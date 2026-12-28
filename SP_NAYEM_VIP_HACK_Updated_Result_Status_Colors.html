@@ -1,0 +1,2201 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SP NAYEM</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #FFD700;
+      --gold-light: #FFF199;
+      --gold-dark: #C59B00;
+      --blue-deep: #041418;
+      --blue-mid: #092830;
+      --blue-accent: #14B8A6;
+      --ink: #FFFFFF;
+      --muted: #9FB3CE;
+      --green: #22C55E;
+      --red: #EF4444;
+      --card-border: rgba(255, 215, 0, 0.28);
+      --shadow-gold: 0 0 28px rgba(255, 215, 0, 0.16);
+      --shadow-blue: 0 10px 36px rgba(0, 0, 0, 0.65);
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 15%, color-mix(in srgb, var(--blue-accent) 30%, transparent) 0%, transparent 55%),
+        radial-gradient(circle at 85% 85%, color-mix(in srgb, var(--gold) 24%, transparent) 0%, transparent 55%),
+        linear-gradient(155deg, #03090C 0%, var(--blue-deep) 45%, var(--blue-mid) 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      color: var(--ink);
+      user-select: none;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 15% 15%, color-mix(in srgb, var(--blue-accent) 28%, transparent) 0%, transparent 55%),
+        radial-gradient(circle at 85% 85%, color-mix(in srgb, var(--gold) 22%, transparent) 0%, transparent 55%),
+        linear-gradient(155deg, #03090C 0%, var(--blue-deep) 45%, var(--blue-mid) 100%);
+      z-index: -2;
+      pointer-events: none;
+      transition: background 0.35s ease;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Login Screen with Full Dynamic Outer & Inner Background Shift */
+    #loginScreen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 18%, color-mix(in srgb, var(--gold) 28%, transparent), transparent 58%),
+        radial-gradient(circle at 82% 88%, color-mix(in srgb, var(--blue-accent) 32%, transparent), transparent 60%),
+        linear-gradient(165deg, var(--blue-deep) 0%, var(--blue-mid) 52%, color-mix(in srgb, var(--blue-deep) 70%, var(--gold-dark) 30%) 100%);
+      transition: opacity 0.55s ease, visibility 0.55s ease, background 0.35s ease;
+    }
+
+    #loginScreen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .login-card {
+      width: 100%;
+      max-width: 390px;
+      background: linear-gradient(155deg, color-mix(in srgb, var(--blue-mid) 92%, #000 8%), color-mix(in srgb, var(--blue-deep) 96%, #000 4%));
+      border: 1.5px solid var(--card-border);
+      border-radius: 26px;
+      padding: 32px 24px 26px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.82), var(--shadow-gold), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      text-align: center;
+      backdrop-filter: blur(16px);
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .login-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--gold) 14%, rgba(5, 10, 20, 0.72));
+      border: 1px solid var(--card-border);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    .login-logo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .login-card h1.hero-rdx-logo {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      line-height: 1.08;
+      background: linear-gradient(135deg, #FFFFFF 0%, var(--gold-light) 48%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 18px color-mix(in srgb, var(--gold) 45%, transparent));
+    }
+
+    .login-card .subtitle {
+      font-size: 11px;
+      color: var(--gold-light);
+      letter-spacing: 3.2px;
+      text-transform: uppercase;
+      margin: 8px 0 22px;
+      font-weight: 800;
+      opacity: 0.92;
+    }
+
+    .input-group { text-align: left; margin-bottom: 16px; }
+    .input-group label { display: block; font-size: 10.5px; color: var(--muted); letter-spacing: 1.8px; text-transform: uppercase; margin-bottom: 7px; font-weight: 700; }
+
+    .input-group input, .mini-input {
+      width: 100%;
+      padding: 13px 15px;
+      background: rgba(5, 10, 19, 0.82);
+      border: 1.5px solid color-mix(in srgb, var(--gold) 26%, transparent);
+      border-radius: 13px;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      outline: none;
+    }
+
+    .input-group input:focus, .mini-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 16%, transparent);
+    }
+
+    .login-btn {
+      width: 100%; padding: 15px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+      border: none; border-radius: 14px; color: #070D17; font-size: 14px; font-weight: 900;
+      letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
+      box-shadow: 0 8px 24px color-mix(in srgb, var(--gold) 28%, transparent);
+    }
+
+    .login-error { color: var(--red); font-size: 12px; font-weight: 700; margin-top: 10px; min-height: 16px; opacity: 0; }
+    .login-error.show { opacity: 1; }
+    .login-footer { margin-top: 18px; font-size: 10.5px; color: var(--muted); letter-spacing: 1.2px; }
+
+    /* Main App */
+    .app-wrap { max-width: 540px; margin: 0 auto; padding: 14px 14px 60px; opacity: 0; transition: opacity 0.5s ease 0.15s; }
+    .app-wrap.visible { opacity: 1; }
+
+    /* Header */
+    .top-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      background: linear-gradient(145deg, color-mix(in srgb, var(--blue-mid) 92%, transparent), color-mix(in srgb, var(--blue-deep) 96%, transparent));
+      border: 1px solid var(--card-border); border-radius: 18px; padding: 12px 15px;
+      margin-bottom: 12px; box-shadow: var(--shadow-blue); position: relative;
+    }
+
+    .brand-badge-row { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+    .live-pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .live-status-pill { font-size: 9px; font-weight: 800; letter-spacing: 1px; color: var(--gold-light); text-transform: uppercase; }
+
+    .brand-titles .title.rdx-logo {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 23px; font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase;
+      background: linear-gradient(135deg, #FFFFFF, var(--gold-light), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      line-height: 1.05;
+    }
+    .brand-titles .sub-tag { font-size: 10px; color: var(--muted); letter-spacing: 0.8px; font-weight: 600; margin-top: 3px; }
+
+    .header-actions { display: flex; align-items: center; gap: 6px; }
+
+    .tg-mini-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 35px; height: 35px; border-radius: 11px;
+      background: linear-gradient(135deg, #0088CC, #00A8E8);
+      color: #fff; text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0, 136, 204, 0.35);
+    }
+    .tg-mini-btn svg { width: 16px; height: 16px; fill: #fff; }
+
+    .sound-btn, .settings-gear-btn, .dots-btn {
+      width: 35px; height: 35px; border-radius: 11px; border: 1px solid var(--card-border);
+      background: rgba(6, 12, 24, 0.75); color: var(--gold);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+    .dots-btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+    .menu-popover {
+      position: absolute; top: calc(100% + 8px); right: 0; width: 240px;
+      background: rgba(9, 18, 34, 0.98); border: 1px solid var(--card-border);
+      border-radius: 16px; padding: 8px; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.85);
+      z-index: 999; display: none; backdrop-filter: blur(12px);
+    }
+    .menu-popover.open { display: block; }
+
+    .menu-item {
+      width: 100%; background: transparent; border: none; color: var(--ink);
+      padding: 10px 12px; border-radius: 11px; display: flex; align-items: center;
+      justify-content: space-between; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; text-align: left; text-decoration: none;
+    }
+    .menu-item:hover { background: rgba(255, 255, 255, 0.07); }
+    .menu-item .pill-mini {
+      font-size: 10px; padding: 2px 7px; border-radius: 999px;
+      background: color-mix(in srgb, var(--gold) 18%, transparent); color: var(--gold); font-weight: 800;
+    }
+
+    .theme-drawer {
+      display: none;
+      background: linear-gradient(145deg, color-mix(in srgb, var(--blue-mid) 92%, transparent), color-mix(in srgb, var(--blue-deep) 96%, transparent));
+      border: 1px solid var(--card-border); border-radius: 18px; padding: 14px;
+      margin-bottom: 12px; box-shadow: var(--shadow-blue);
+    }
+    .theme-drawer.open { display: block; }
+
+    .auto-shift-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(5, 10, 20, 0.65); border: 1px solid color-mix(in srgb, var(--gold) 28%, transparent);
+      border-radius: 12px; padding: 10px 12px;
+    }
+    .mode-toggle-btn {
+      padding: 7px 12px; border-radius: 10px; border: 1px solid var(--card-border);
+      background: rgba(255,255,255,0.08); color: var(--ink); font-size: 11px; font-weight: 900; cursor: pointer;
+    }
+    .mode-toggle-btn.active {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #070D17; border-color: var(--gold-light);
+    }
+
+    .color-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+    .color-chip {
+      border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(6, 12, 24, 0.72);
+      border-radius: 10px; padding: 6px 4px; display: flex; flex-direction: column;
+      align-items: center; gap: 4px; cursor: pointer; color: var(--ink);
+    }
+    .color-chip.active { border-color: var(--gold); }
+    .swatch-pair { display: flex; align-items: center; }
+    .swatch { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.4); }
+    .swatch.second { margin-left: -5px; }
+    .chip-name { font-size: 8.5px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .color-chip.active .chip-name { color: var(--gold); }
+
+    /* Cards */
+    .card {
+      background: linear-gradient(145deg, color-mix(in srgb, var(--blue-mid) 88%, transparent), color-mix(in srgb, var(--blue-deep) 95%, transparent));
+      border-radius: 18px; padding: 15px 14px; margin-bottom: 12px;
+      border: 1px solid var(--card-border); box-shadow: var(--shadow-blue), var(--shadow-gold);
+    }
+    .card h2 { font-size: 15px; font-weight: 800; color: var(--ink); }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .controls-row { display: flex; gap: 7px; margin-top: 9px; flex-wrap: wrap; }
+
+    .mini-input { flex: 1; min-width: 100px; padding: 10px 12px; font-size: 13px; border-radius: 10px; letter-spacing: 0.4px; }
+
+    .action-btn {
+      padding: 10px 14px; border-radius: 10px; border: none;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #070D17; font-weight: 900; font-size: 11.5px; letter-spacing: 0.5px;
+      text-transform: uppercase; cursor: pointer;
+    }
+    .action-btn.secondary {
+      background: rgba(255, 255, 255, 0.08); color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    /* TOP GREEN BALANCE / FUND MONITORING BAR WITH RECTANGULAR RIGHT BOX */
+    .green-wallet-bar {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(5, 46, 22, 0.92));
+      border: 1.5px solid #22C55E;
+      border-radius: 15px;
+      padding: 11px 14px;
+      margin-bottom: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 0 22px rgba(34, 197, 94, 0.25);
+    }
+    .wallet-left { display: flex; flex-direction: column; gap: 2px; }
+    .wallet-kicker {
+      font-size: 9.5px; font-weight: 900; letter-spacing: 1.3px;
+      color: #86EFAC; text-transform: uppercase;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .wallet-amount-val {
+      font-size: 24px; font-weight: 900; color: #4ADE80;
+      text-shadow: 0 0 16px rgba(74, 222, 128, 0.45);
+      font-variant-numeric: tabular-nums;
+    }
+    .wallet-status-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 8px 12px;
+      min-width: 138px;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #BBF7D0;
+      text-align: right;
+      line-height: 1.42;
+    }
+
+    /* Unified Command Deck */
+    .command-top-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px;
+    }
+    .period-chip-box { display: flex; flex-direction: column; gap: 2px; }
+    .chip-kicker { font-size: 9.5px; color: var(--muted); letter-spacing: 1.4px; font-weight: 800; text-transform: uppercase; }
+    .period-num-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 16.5px; font-weight: 900; color: var(--ink); letter-spacing: 0.6px;
+    }
+
+    .timer-orb-box {
+      display: flex; align-items: center; gap: 5px;
+      background: rgba(5, 10, 20, 0.78);
+      border: 1px solid color-mix(in srgb, var(--gold) 32%, transparent);
+      border-radius: 999px; padding: 6px 12px;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; }
+    .timer-label { font-size: 10px; font-weight: 800; color: var(--muted); letter-spacing: 1px; }
+    .timer-sec { font-size: 16px; font-weight: 900; color: var(--blue-accent); }
+    .timer-unit { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+    /* Unified Cockpit (Direct Result + Opposite #) */
+    .unified-cockpit {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 9px;
+      margin-bottom: 9px;
+    }
+    .cockpit-main-result, .cockpit-opp-panel {
+      background: rgba(5, 10, 20, 0.72);
+      border: 1px solid color-mix(in srgb, var(--gold) 26%, transparent);
+      border-radius: 15px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .cockpit-kicker, .opp-panel-kicker {
+      font-size: 9.5px; color: var(--muted); letter-spacing: 1.3px; text-transform: uppercase; font-weight: 800;
+    }
+    .cockpit-signal {
+      font-size: 38px; font-weight: 900; line-height: 1.1; margin: 6px 0;
+      letter-spacing: 1px;
+    }
+    .cockpit-signal.big { color: var(--green); text-shadow: 0 0 26px rgba(34, 197, 94, 0.42); }
+    .cockpit-signal.small { color: #38BDF8; text-shadow: 0 0 26px rgba(56, 189, 248, 0.42); }
+
+    .pair-pill {
+      font-size: 10px; font-weight: 800; color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 4px 10px; border-radius: 999px;
+    }
+
+    .single-opp-ball.hero-opp-orb {
+      width: 48px; height: 48px; border-radius: 50%;
+      display: inline-grid; place-items: center;
+      font-size: 20px; font-weight: 900;
+      margin: 7px 0;
+      background: linear-gradient(135deg, #38BDF8, #0284C7);
+      color: #04101A;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.45);
+    }
+
+    .copy-pred-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+      background: rgba(5, 10, 20, 0.92);
+      color: var(--ink);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .copy-pred-btn.copied {
+      background: linear-gradient(135deg, #4ADE80, var(--green));
+      color: #070D17;
+      border-color: #4ADE80;
+    }
+
+    .precision-banner {
+      display: none;
+      margin-top: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #070D17;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+    }
+    .precision-banner.show { display: inline-block; }
+
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 6px; }
+    .metric {
+      background: rgba(5, 10, 20, 0.62);
+      border: 1px solid color-mix(in srgb, var(--gold) 20%, transparent);
+      border-radius: 12px; padding: 8px 6px; text-align: center;
+    }
+    .metric.highlight-stake {
+      border-color: var(--blue-accent);
+      box-shadow: inset 0 0 12px color-mix(in srgb, var(--blue-accent) 20%, transparent);
+    }
+    .metric .k { font-size: 9px; color: var(--muted); letter-spacing: 1.1px; text-transform: uppercase; font-weight: 700; }
+    .metric .v { font-weight: 900; margin-top: 2px; font-size: 14.5px; color: var(--ink); }
+
+    /* Trend Detection Pill */
+    .trend-banner {
+      margin-top: 9px;
+      background: rgba(5, 10, 20, 0.72);
+      border: 1px solid color-mix(in srgb, var(--gold) 28%, transparent);
+      border-radius: 13px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .trend-left { display: flex; flex-direction: column; gap: 2px; }
+    .trend-kicker { font-size: 9.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.2px; font-weight: 700; }
+    .trend-name { font-size: 13px; font-weight: 900; color: var(--gold-light); }
+    .trend-seq { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--muted); }
+    .trend-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #070D17;
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .combo-tracker-row {
+      margin-top: 8px;
+      background: rgba(5, 10, 20, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+    }
+    .combo-tracker-row b {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+      text-align: right;
+    }
+
+    /* Level Maintaining (VIP World Table Sequence: 1x, 3x, 7x, 15x, 35x, 75x, 150x, 300x) */
+    .amount-presets { display: flex; gap: 6px; margin: 6px 0 8px; flex-wrap: wrap; }
+    .preset-chip {
+      padding: 5px 10px; border-radius: 8px;
+      border: 1px solid color-mix(in srgb, var(--gold) 26%, transparent);
+      background: rgba(5, 10, 20, 0.65); color: var(--gold);
+      font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+
+    .level-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0 10px; }
+    .lvl-pill {
+      text-align: center; padding: 8px 4px; border-radius: 10px;
+      background: rgba(5, 10, 20, 0.6); border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 10.5px; font-weight: 800; color: var(--muted);
+    }
+    .lvl-pill.active {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #070D17; border-color: var(--gold-light);
+    }
+    .lvl-pill span { display: block; font-size: 12.5px; font-weight: 900; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .lvl-pill small { display: block; font-size: 9px; font-weight: 700; opacity: 0.85; margin-top: 1px; }
+
+    .recovery-box {
+      background: rgba(5, 10, 20, 0.62); border: 1px dashed color-mix(in srgb, var(--gold) 42%, transparent);
+      border-radius: 12px; padding: 9px 12px; margin-top: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px;
+    }
+    .recovery-box b { color: var(--gold-light); }
+
+    /* Stats & Tabs */
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 6px 0 10px; }
+    .stat {
+      text-align: center; padding: 8px 0; background: rgba(5, 10, 20, 0.52);
+      border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .stat .n { font-size: 20px; font-weight: 900; }
+    .stat .n.g { color: var(--green); }
+    .stat .n.r { color: var(--red); }
+    .stat .n.b { color: var(--gold); }
+    .stat .l { font-size: 9.5px; color: var(--muted); letter-spacing: 1.6px; text-transform: uppercase; margin-top: 2px; font-weight: 700; }
+
+    .history-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 8px 0 10px; }
+    .tab-btn {
+      padding: 8px 6px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--gold) 22%, transparent);
+      background: rgba(5, 10, 20, 0.6); color: var(--muted); font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .tab-btn.active { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #070D17; border-color: var(--gold-light); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    thead th {
+      font-weight: 700; color: var(--muted); text-align: left; padding: 7px 4px;
+      border-bottom: 1px solid color-mix(in srgb, var(--gold) 18%, transparent);
+      font-size: 10px; letter-spacing: 0.7px; text-transform: uppercase;
+    }
+    tbody td { padding: 8px 4px; border-bottom: 1px solid rgba(255, 255, 255, 0.04); vertical-align: middle; }
+
+    .pill { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; }
+    .pill.big { background: rgba(34, 197, 94, 0.18); color: #4ADE80; }
+    .pill.small { background: color-mix(in srgb, var(--blue-accent) 22%, transparent); color: var(--ink); }
+    /* Result History status badges: rectangular outlined WIN / LOSS / JACKPOT */
+    .pill.win {
+      display: inline-block;
+      padding: 4px 10px;
+      border: 1.5px solid #22C55E;
+      border-radius: 4px;
+      background: rgba(34, 197, 94, 0.12);
+      color: #4ADE80;
+      font-weight: 900;
+      box-shadow: 0 0 9px rgba(34, 197, 94, 0.16);
+    }
+    .pill.loss {
+      display: inline-block;
+      padding: 4px 10px;
+      border: 1.5px solid #EF4444;
+      border-radius: 4px;
+      background: rgba(239, 68, 68, 0.12);
+      color: #F87171;
+      font-weight: 900;
+      box-shadow: 0 0 9px rgba(239, 68, 68, 0.16);
+    }
+    .pill.jackpot {
+      display: inline-block;
+      padding: 4px 10px;
+      border: 1.5px solid #FACC15;
+      border-radius: 4px;
+      background: rgba(250, 204, 21, 0.12);
+      color: #FDE047;
+      font-weight: 900;
+      box-shadow: 0 0 9px rgba(250, 204, 21, 0.18);
+    }
+
+    .num-ball {
+      width: 26px; height: 26px; border-radius: 50%; display: inline-grid;
+      place-items: center; color: #fff; font-weight: 800; font-size: 11px;
+    }
+    .n-red { background: linear-gradient(145deg, #EF4444, #DC2626); }
+    .n-green { background: linear-gradient(145deg, #22C55E, #16A34A); }
+    .n-violet { background: linear-gradient(145deg, #22C55E, #7C3AED); }
+    .n-violet-red { background: linear-gradient(145deg, #EF4444, #7C3AED); }
+
+    .tright { text-align: right; }
+    .tcenter { text-align: center; }
+
+    .balls { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; max-height: 150px; overflow-y: auto; }
+    .balls .num-ball { width: 29px; height: 29px; font-size: 12px; }
+
+    .pattern-guide-list {
+      margin-top: 10px; display: grid; grid-template-columns: 1fr; gap: 6px;
+      max-height: 240px; overflow-y: auto; padding-right: 2px;
+    }
+    .pat-item {
+      background: rgba(5, 10, 20, 0.58); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px; padding: 8px 10px; display: flex;
+      align-items: center; justify-content: space-between; gap: 8px; font-size: 11px;
+    }
+    .pat-item.matched { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 14%, rgba(5, 10, 20, 0.85)); }
+    .pat-item-title { font-weight: 800; color: var(--ink); }
+    .pat-item-sub { font-size: 10px; color: var(--muted); margin-top: 1px; }
+    .pat-item-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 800; color: var(--gold-light); white-space: nowrap; }
+
+    .foot { color: var(--muted); font-size: 10.5px; text-align: center; margin-top: 6px; }
+
+    /* Toast & Flash */
+    #toastContainer {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      z-index: 99999; display: flex; flex-direction: column; align-items: center;
+      gap: 8px; pointer-events: none; width: 100%; max-width: 400px; padding: 0 14px;
+    }
+    .toast {
+      padding: 11px 18px; border-radius: 14px; font-size: 13px; font-weight: 800;
+      color: #fff; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55); display: flex; align-items: center; gap: 8px;
+    }
+    .toast.win { background: rgba(22, 163, 74, 0.96); }
+    .toast.jackpot { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #070D17; }
+    .toast.loss { background: rgba(220, 38, 38, 0.96); }
+
+    .flash-overlay { position: fixed; inset: 0; pointer-events: none; z-index: 99997; opacity: 0; }
+    .flash-overlay.flash-win {
+      animation: flashPulse 0.7s ease-out forwards;
+      background: radial-gradient(circle at 50% 40%, rgba(34, 197, 94, 0.24), transparent 70%);
+    }
+    .flash-overlay.flash-loss {
+      animation: flashPulse 0.7s ease-out forwards;
+      background: radial-gradient(circle at 50% 40%, rgba(239, 68, 68, 0.22), transparent 70%);
+    }
+    @keyframes flashPulse { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; } }
+  
+/* SP NAYEM— Telegram gate popup */
+body.tg-locked{overflow:hidden!important}
+.tg-gate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 8%,rgba(56,189,248,.25),transparent 48%),radial-gradient(circle at 50% 100%,rgba(255,215,0,.16),transparent 48%),linear-gradient(165deg,#0b1220,#05070d);font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.tg-gate-card{width:100%;max-width:380px;text-align:center;padding:30px 24px 24px;border:1px solid rgba(56,189,248,.45);border-radius:22px;background:rgba(10,16,30,.97);box-shadow:0 24px 70px rgba(0,0,0,.85),0 0 44px rgba(56,189,248,.28);animation:tgGateIn .45s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes tgGateIn{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+.tg-gate-card.shake{animation:tgGateShake .4s ease}
+@keyframes tgGateShake{0%,100%{transform:none}20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-4px)}}
+.tg-gate-icon{width:74px;height:74px;margin:0 auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#2AABEE,#229ED9 55%,#1b7fb8);box-shadow:0 12px 34px rgba(42,171,238,.45),inset 0 1px rgba(255,255,255,.35)}
+.tg-gate-icon svg{width:38px;height:38px;fill:#fff;margin-left:-4px}
+.tg-gate-brand{color:#f4f8ff;font-size:25px;font-weight:900;letter-spacing:2px}
+.tg-gate-sub{margin-top:8px;color:#38bdf8;font-size:10px;font-weight:800;letter-spacing:3px}
+.tg-gate-text{margin:16px 0 20px;color:#c7d6ea;font-size:15px;font-weight:600;line-height:1.6}
+.tg-gate-text b{color:#f4f8ff}
+.tg-gate-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:15px 18px;border-radius:14px;background:linear-gradient(135deg,#2AABEE,#229ED9);color:#fff!important;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:1.6px;box-shadow:0 14px 36px rgba(42,171,238,.42),inset 0 1px rgba(255,255,255,.35);animation:tgBtnPulse 1.8s ease-in-out infinite}
+.tg-gate-btn:active{transform:scale(.97)}
+.tg-gate-btn svg{width:20px;height:20px;fill:#fff;flex:none}
+@keyframes tgBtnPulse{0%,100%{box-shadow:0 14px 36px rgba(42,171,238,.42),0 0 0 0 rgba(42,171,238,.45)}50%{box-shadow:0 14px 36px rgba(42,171,238,.42),0 0 0 12px rgba(42,171,238,0)}}
+.tg-gate-note{margin-top:14px;color:#8fa6c4;font-size:12px;font-weight:600;line-height:1.5}
+
+/* Requested panels hidden without removing their DOM or JavaScript hooks. */
+.unified-metrics,
+.trend-banner,
+.combo-tracker-row,
+#levelSection,
+#liveKeyStatusBar,
+#adminKeyGeneratorCard,
+.green-wallet-bar,
+.card:has(#patternGuideList),
+.foot {
+  display: none !important;
+}
+
+</style>
+</head>
+<body oncontextmenu="return false;">
+
+  <!-- Login Screen -->
+  <div id="loginScreen">
+    <div class="login-card">
+      <div class="login-logo-badge" id="loginThemeBadge">
+        <span class="login-logo-dot"></span>
+        <span>AUTO WEALTH SHIFT � 1S</span>
+      </div>
+      <h1 class="hero-rdx-logo">SP NAYEM</h1>
+      <div class="subtitle">OWNER @Nayem4713</div>
+      <div class="input-group">
+        <label>Enter Authorized Key (1 / 2 / 3)</label>
+        <input type="password" id="loginKey" placeholder="Enter your secret key" autocomplete="off" spellcheck="false">
+      </div>
+      <button class="login-btn" id="loginBtn">UNLOCK TERMINAL</button>
+      <div class="login-error" id="loginError"></div>
+      <div class="login-footer">Encrypted Pro Terminal � <span style="color:var(--gold);font-weight:700;">40-CHART + 2000R</span></div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="toastContainer"></div>
+  <div class="flash-overlay" id="flashOverlay"></div>
+
+  <div class="app-wrap" id="appWrap">
+    <!-- Brand Header: SP NAYEM-->
+    <div class="top-bar">
+      <div class="brand-titles">
+        <div class="brand-badge-row">
+          <span class="live-pulse-dot"></span>
+          <span class="live-status-pill" id="autoColorIndicator">AUTO WEALTH SHIFT � 1S</span>
+        </div>
+        <a href="https://t.me/SP_Public_C" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit"><div class="title rdx-logo">SP NAYEM</div></a>
+        <div class="sub-tag">OWNER @Nayem4713</div>
+      </div>
+
+      <div class="header-actions">
+        <a href="https://t.me/SP_Public_C" target="_blank" rel="noopener noreferrer" class="tg-mini-btn" title="Telegram">
+          <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg>
+        </a>
+        <button type="button" class="sound-btn" id="soundToggleBtn" title="Toggle Win Sound">🔊</button>
+        <button type="button" class="settings-gear-btn" id="openSettingsBtn" title="Color &amp; Theme Settings">⚙️</button>
+        <button type="button" class="dots-btn" id="dotsMenuBtn" aria-label="Options">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="5" r="2.2"></circle><circle cx="12" cy="12" r="2.2"></circle><circle cx="12" cy="19" r="2.2"></circle>
+          </svg>
+        </button>
+      </div>
+
+      <div class="menu-popover" id="dotsPopover">
+        <button type="button" class="menu-item" id="toggleThemeDrawerBtn">
+          <span>🎨 Color Settings (24 Themes)</span>
+          <span class="pill-mini" id="menuThemeBadge">AUTO 1S</span>
+        </button>
+        <button type="button" class="menu-item" id="jumpLevelBtn">
+          <span>📊 Fund &amp; Level Monitor</span>
+          <span class="pill-mini" id="menuLevelBadge">L1</span>
+        </button>
+        <a href="https://t.me/SP_Public_C" target="_blank" rel="noopener noreferrer" class="menu-item">
+          <span>✈️ Join Telegram</span>
+          <span class="pill-mini">LIVE</span>
+        </a>
+        <button type="button" class="menu-item" id="lockAppBtn">
+          <span>🔒 Lock Terminal</span>
+          <span class="pill-mini">EXIT</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- LIVE KEY EXPIRY & STATUS MONITOR -->
+    <div class="card" id="liveKeyStatusBar" style="padding:11px 14px;border-color:rgba(56,189,248,0.45);">
+      <div class="row" style="margin-bottom:4px;">
+        <span style="font-size:10px;font-weight:900;letter-spacing:1.2px;color:#7DD3FC;text-transform:uppercase;">🔑 KEY LIVE EXPIRY MONITOR</span>
+        <span class="pill big" id="keyPlanBadge">ACTIVE</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <div id="keyExactExpiryTime" style="font-size:11.5px;font-weight:800;color:var(--ink);">Checking key expiry…</div>
+        <div id="keyRemainingCountdown" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;font-weight:900;color:var(--gold-light);">--</div>
+      </div>
+    </div>
+
+    <!-- ADMIN KEY GENERATOR PANEL (VISIBLE ONLY WHEN LOGGED IN WITH ADMIN KEY) -->
+    <div class="card" id="adminKeyGeneratorCard" style="display:none;border-color:rgba(255,215,0,0.55);">
+      <div class="row" style="margin-bottom:8px;">
+        <div>
+          <h2 style="color:var(--gold-light);">🛡️ Admin Key Generator</h2>
+          <div style="font-size:10.5px;color:var(--muted);margin-top:2px;">Order: 10 Min Trial → 30 Min → 1 Day → 7 Days → 1 Month → 3 Months → 6 Months → Permanent</div>
+        </div>
+        <span class="pill jackpot">ADMIN</span>
+      </div>
+
+      <div class="amount-presets" id="keyPlanButtonsRow">
+        <button type="button" class="preset-chip key-gen-btn" data-plan="10TRIAL">1. 10 Min Trial</button>
+        <button type="button" class="preset-chip key-gen-btn" data-plan="30MIN">2. 30 Minutes</button>
+        <button type="button" class="preset-chip key-gen-btn" data-plan="1D">3. 1 Day</button>
+        <button type="button" class="preset-chip key-gen-btn" data-plan="7D">4. 7 Days</button>
+        <button type="button" class="preset-chip key-gen-btn" data-plan="1M">5. 1 Month</button>
+        <button type="button" class="preset-chip key-gen-btn" data-plan="3M">6. 3 Months</button>
+        <button type="button" class="preset-chip key-gen-btn" data-plan="6M">7. 6 Months</button>
+        <button type="button" class="preset-chip key-gen-btn" data-plan="PERM">8. Permanent</button>
+      </div>
+
+      <div id="generatedKeyOutputBox" style="display:none;background:rgba(5,10,20,0.85);border:1px solid var(--card-border);border-radius:12px;padding:10px 12px;margin-top:8px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+          <span id="genKeyMetaLabel" style="font-size:11px;font-weight:900;color:var(--gold-light);">Generated Key</span>
+          <button type="button" class="action-btn" id="copyGeneratedKeyBtn" style="padding:5px 10px;font-size:10px;">COPY KEY</button>
+        </div>
+        <div id="genKeyStringValue" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;word-break:break-all;color:#4ADE80;background:rgba(0,0,0,0.45);padding:8px;border-radius:8px;user-select:all;"></div>
+        <div id="genKeyExpiryDetail" style="font-size:10.5px;color:var(--muted);margin-top:6px;"></div>
+      </div>
+
+      <div style="margin-top:10px;max-height:150px;overflow-y:auto;">
+        <table>
+          <thead><tr><th>Plan</th><th>Expires At</th><th class="tright">Action</th></tr></thead>
+          <tbody id="issuedKeysTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Color & Theme Settings Drawer -->
+    <div class="theme-drawer" id="themeDrawer">
+      <div class="row" style="margin-bottom:8px;">
+        <div>
+          <h2 style="font-size:14.5px;color:var(--gold-light);">🎨 Color &amp; Wealth Theme Settings</h2>
+          <div style="font-size:10.5px;color:var(--muted);margin-top:2px;">Har second auto color change band karke apna fixed color set karein</div>
+        </div>
+        <button type="button" class="action-btn secondary" id="closeThemeDrawerBtn" style="padding:6px 11px;font-size:10px;">Done</button>
+      </div>
+
+      <div class="auto-shift-box">
+        <div>
+          <div style="font-size:12.5px;font-weight:900;color:var(--ink);">⚡ 1-Second Money-Attract Auto Color</div>
+          <div style="font-size:10.5px;color:var(--muted);" id="autoModeDesc">ON: Har 1 second mein wealth-attracting color change ho raha hai</div>
+        </div>
+        <button type="button" class="mode-toggle-btn active" id="toggleAutoColorBtn">AUTO: ON</button>
+      </div>
+
+      <div style="font-size:10.5px;font-weight:800;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin:10px 0 4px;">
+        Select Any Fixed Theme (24 Wealth Colors)
+      </div>
+      <div class="color-grid" id="colorGrid"></div>
+    </div>
+
+    <!-- UNIFIED COMMAND DECK (GREEN BALANCE MONITOR + PERIOD + DIRECT RESULT + OPPOSITE #) -->
+    <div class="card hero-command-card">
+      <!-- TOP GREEN BALANCE / MONITORING BAR -->
+      <div class="green-wallet-bar">
+        <div class="wallet-left">
+          <span class="wallet-kicker">🟢 LIVE FUND MONITOR � BALANCE</span>
+          <div class="wallet-amount-val" id="greenWalletBalance">₹1,000.00</div>
+        </div>
+        <div class="wallet-status-pill" id="walletStatusBadge">
+          Base Fund: ₹1,000<br>Bet Active: -₹10
+        </div>
+      </div>
+
+      <!-- Top Row: Live Period & Countdown -->
+      <div class="command-top-strip">
+        <div class="period-chip-box">
+          <span class="chip-kicker">LIVE PERIOD NUMBER</span>
+          <div class="period-num-display" id="nextPeriod">—</div>
+        </div>
+
+        <div class="timer-orb-box">
+          <span class="status-dot"></span>
+          <span class="timer-label">TIME</span>
+          <b class="timer-sec" id="countdown">30</b><span class="timer-unit">s</span>
+        </div>
+      </div>
+
+      <!-- Direct Side-by-Side Result & Opposite Number Cockpit -->
+      <div class="unified-cockpit" id="predHeroBox">
+        <div class="cockpit-main-result">
+          <div class="cockpit-kicker" id="finalPeriodBanner">FINAL RESULT � PERIOD —</div>
+          <div class="value big cockpit-signal" id="predValue">BIG</div>
+          <div class="pair-pill" id="periodResultPairBadge">PERIOD — → BIG</div>
+          <div class="precision-banner" id="precisionBanner">⚡ 2-LOSS DEEP PRECISION LOCK</div>
+        </div>
+
+        <div class="cockpit-opp-panel" id="oppBoxContainer">
+          <div class="opp-panel-kicker">OPPOSITE #</div>
+          <div class="single-opp-ball hero-opp-orb" id="oppositeSingleNumber">0</div>
+          <button type="button" class="copy-pred-btn compact-copy-btn" id="copyOppInlineBtn">💗 COPY</button>
+        </div>
+      </div>
+
+      <!-- Quick Bet Action Strip: Accuracy | Bet Amount | Net Profit -->
+      <div class="metrics unified-metrics">
+        <div class="metric">
+          <div class="k">ACCURACY</div>
+          <div class="v" id="predConf">94%</div>
+        </div>
+        <div class="metric highlight-stake">
+          <div class="k">BET AMOUNT</div>
+          <div class="v" id="currentStakeText">₹10</div>
+        </div>
+        <div class="metric">
+          <div class="k">NET PROFIT</div>
+          <div class="v" id="netProfitPreview" style="color:var(--green);">+₹9.60</div>
+        </div>
+      </div>
+
+      <!-- Active Trend & 2000R Sync Pill -->
+      <div class="trend-banner">
+        <div class="trend-left">
+          <span class="trend-kicker">ACTIVE AI SIGNAL &amp; PATTERN</span>
+          <span class="trend-name" id="activeTrendName">Analyzing PDF Charts…</span>
+          <span class="trend-seq" id="activeTrendSeq">Last 6: —</span>
+        </div>
+        <span class="trend-badge" id="activeTrendRule">PDF + 2000R SYNC</span>
+      </div>
+
+      <div class="combo-tracker-row">
+        <span style="color:var(--muted);">PDF &amp; 2000R Sync:</span>
+        <b id="comboWindowMatch">ALL 40 CHARTS + 2000R ACTIVE</b>
+      </div>
+    </div>
+
+    <!-- Profit-Locked Level & Fund Monitoring Setup (VIP World Sequence: 1, 3, 7, 15, 35, 75, 150, 300) -->
+    <div class="card" id="levelSection">
+      <div class="row" style="margin-bottom:8px;">
+        <h2>💰 Profit Level &amp; Fund Monitor</h2>
+        <span class="pill big" id="currentLevelBadge">LEVEL 1</span>
+      </div>
+
+      <div style="font-size:10.5px;color:var(--muted);margin-bottom:5px;font-weight:700;">
+        1. Set Starting Base Bet Amount (Level 1):
+      </div>
+      <div class="amount-presets">
+        <button type="button" class="preset-chip" data-amt="1">₹1</button>
+        <button type="button" class="preset-chip" data-amt="10">₹10</button>
+        <button type="button" class="preset-chip" data-amt="50">₹50</button>
+        <button type="button" class="preset-chip" data-amt="100">₹100</button>
+        <button type="button" class="preset-chip" data-amt="500">₹500</button>
+      </div>
+
+      <div class="controls-row" style="margin-top:0;">
+        <input type="number" id="baseStakeInput" class="mini-input" min="1" value="10" placeholder="Base bet (e.g. 10)">
+        <input type="number" id="totalFundInput" class="mini-input" min="1" value="1000" placeholder="Total Green Fund (e.g. 1000)">
+        <button type="button" class="action-btn" id="applyAmountBtn">SET FUND</button>
+      </div>
+
+      <div class="level-strip" id="levelStrip"></div>
+
+      <div class="recovery-box" id="recoveryBox">
+        <div>
+          <span style="color:var(--muted);">Maintain Sufficient Fund:</span>
+          <b id="recoveryStatusText">Total Plan: ₹6,010 � Net P&amp;L: +₹0.00</b>
+        </div>
+        <span class="pill win" id="recoveryBadge">VIP LADDER</span>
+      </div>
+
+      <div class="controls-row">
+        <button type="button" class="action-btn" id="simWinBtn">+ WIN</button>
+        <button type="button" class="action-btn secondary" id="simLossBtn">+ LOSS</button>
+        <button type="button" class="action-btn secondary" id="resetLevelBtn">RESET ALL</button>
+      </div>
+    </div>
+
+    <!-- Win, Loss, Jackpot Stats & History Tabs -->
+    <div class="card">
+      <div class="row">
+        <h2>📊 Records &amp; History</h2>
+        <span style="font-size:11px;color:var(--muted);">SP NAYEM Live</span>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="n g" id="wins">0</div><div class="l">Win</div></div>
+        <div class="stat"><div class="n r" id="losses">0</div><div class="l">Loss</div></div>
+        <div class="stat"><div class="n b" id="jackpots">0</div><div class="l">Jackpot</div></div>
+      </div>
+
+      <div class="history-tabs">
+        <button type="button" class="tab-btn active" data-tab="tabGameHistory">Game History</button>
+        <button type="button" class="tab-btn" data-tab="tabResultHistory">Result History</button>
+      </div>
+
+      <div class="tab-panel" id="tabHistory" hidden>
+        <table>
+          <thead><tr><th>Time</th><th>Activity</th><th class="tright">Balance</th></tr></thead>
+          <tbody id="generalHistBody"></tbody>
+        </table>
+      </div>
+
+      <div class="tab-panel active" id="tabGameHistory">
+        <table>
+          <thead><tr><th>Period</th><th>Signal</th><th>Opp #</th><th class="tcenter">Num</th><th class="tright">Lvl</th></tr></thead>
+          <tbody id="gameHistBody"></tbody>
+        </table>
+      </div>
+
+      <div class="tab-panel" id="tabResultHistory">
+        <table>
+          <thead><tr><th>Period</th><th>Outcome</th><th>Bet</th><th class="tright">Status</th></tr></thead>
+          <tbody id="resultHistBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Recent Numbers -->
+    <div class="card">
+      <h2 style="margin-bottom:4px">🔮 Recent Numbers</h2>
+      <div class="balls" id="ballsRow"></div>
+    </div>
+
+    <!-- Pattern Guide -->
+    <div class="card">
+      <div class="row">
+        <h2>📘 PDF Training &amp; 25-Rule Matrix</h2>
+        <span style="font-size:10.5px;color:var(--gold);font-weight:800;">40 PAGES + 2000 ROUNDS</span>
+      </div>
+      <div class="pattern-guide-list" id="patternGuideList"></div>
+    </div>
+
+    <div class="foot">
+      ARIYAN MENTOR� Live Fund Monitor + 40-Page PDF + 2000-Round Engine.
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      /* ============ 24 WEALTH THEMES + 1-SECOND AUTO COLOR SHIFT (ACTIVE FROM START) ============ */
+      const WEALTH_THEMES = [
+        { name: "Aurora Jackpot", gold: "#34D399", goldLight: "#A7F3D0", goldDark: "#059669", deep: "#041418", mid: "#092830", accent: "#14B8A6" },
+        { name: "Laxmi Gold", gold: "#FFD700", goldLight: "#FFF199", goldDark: "#C59B00", deep: "#0D0A02", mid: "#1F1805", accent: "#F59E0B" },
+        { name: "Kuber Emerald", gold: "#10B981", goldLight: "#6EE7B7", goldDark: "#047857", deep: "#03140E", mid: "#08291D", accent: "#34D399" },
+        { name: "Imperial Jade", gold: "#22C55E", goldLight: "#86EFAC", goldDark: "#15803D", deep: "#041509", mid: "#0A2B14", accent: "#4ADE80" },
+        { name: "Saffron Luck", gold: "#FF8C00", goldLight: "#FFD08A", goldDark: "#C25900", deep: "#160B02", mid: "#2C1605", accent: "#FB923C" },
+        { name: "Royal Purple", gold: "#C084FC", goldLight: "#F3E8FF", goldDark: "#7E22CE", deep: "#0F061C", mid: "#1E0D38", accent: "#A855F7" },
+        { name: "Dollar Mint", gold: "#2DD4BF", goldLight: "#99F6E4", goldDark: "#0F766E", deep: "#041614", mid: "#082C28", accent: "#14B8A6" },
+        { name: "Sunburst Amber", gold: "#FBBF24", goldLight: "#FEF08A", goldDark: "#B45309", deep: "#140F02", mid: "#291E05", accent: "#F59E0B" },
+        { name: "Lotus Ruby", gold: "#FB7185", goldLight: "#FECDD3", goldDark: "#BE123C", deep: "#17050A", mid: "#2E0B14", accent: "#F43F5E" },
+        { name: "Citrine Wealth", gold: "#EAB308", goldLight: "#FEF08A", goldDark: "#A16207", deep: "#120E02", mid: "#241C05", accent: "#FACC15" },
+        { name: "Sapphire Fortune", gold: "#38BDF8", goldLight: "#BAE6FD", goldDark: "#0369A1", deep: "#04111E", mid: "#09233D", accent: "#0EA5E9" },
+        { name: "Rose Gold Bliss", gold: "#F472B6", goldLight: "#FBCFE8", goldDark: "#BE185D", deep: "#170610", mid: "#2E0C20", accent: "#EC4899" },
+        { name: "Champagne Luxe", gold: "#FDE047", goldLight: "#FEF9C3", goldDark: "#CA8A04", deep: "#110E04", mid: "#221C08", accent: "#EAB308" },
+        { name: "Prosperity Lime", gold: "#A3E635", goldLight: "#ECFCCB", goldDark: "#4D7C0F", deep: "#0B1403", mid: "#162806", accent: "#84CC16" },
+        { name: "Velvet Magenta", gold: "#E879F9", goldLight: "#FAE8FF", goldDark: "#A21CAF", deep: "#150518", mid: "#2A0A30", accent: "#D946EF" },
+        { name: "Turquoise Aura", gold: "#06B6D4", goldLight: "#A5F3FC", goldDark: "#0E7490", deep: "#031317", mid: "#07262E", accent: "#22D3EE" },
+        { name: "Copper Coin", gold: "#F97316", goldLight: "#FED7AA", goldDark: "#C2410C", deep: "#160802", mid: "#2C1105", accent: "#FB923C" },
+        { name: "Diamond Sky", gold: "#7DD3FC", goldLight: "#E0F2FE", goldDark: "#0284C7", deep: "#05121F", mid: "#0B243E", accent: "#60A5FA" },
+        { name: "Indigo Crown", gold: "#818CF8", goldLight: "#E0E7FF", goldDark: "#4338CA", deep: "#07091D", mid: "#0E133A", accent: "#6366F1" },
+        { name: "Vermilion Auspice", gold: "#EF4444", goldLight: "#FECACA", goldDark: "#B91C1C", deep: "#170505", mid: "#2E0B0B", accent: "#F87171" },
+        { name: "Abundance Teal", gold: "#14B8A6", goldLight: "#CCFBF1", goldDark: "#0F766E", deep: "#031412", mid: "#072824", accent: "#2DD4BF" },
+        { name: "Golden Honey", gold: "#F59E0B", goldLight: "#FDE68A", goldDark: "#B45309", deep: "#150D02", mid: "#2A1A04", accent: "#FBBF24" },
+        { name: "Orchid Chakra", gold: "#D946EF", goldLight: "#F5D0FE", goldDark: "#86198F", deep: "#140417", mid: "#28092E", accent: "#E879F9" },
+        { name: "Platinum Glow", gold: "#E2E8F0", goldLight: "#FFFFFF", goldDark: "#64748B", deep: "#090D14", mid: "#131B29", accent: "#94A3B8" }
+      ];
+
+      let currentThemeIdx = Number(localStorage.getItem("SP_fixed_theme") || 0);
+      let autoColorShiftEnabled = localStorage.getItem("ar_auto_color") !== "false";
+      let autoColorTimer = null;
+
+      function applyColorTheme(index, isAutoTick = false) {
+        const idx = ((index % WEALTH_THEMES.length) + WEALTH_THEMES.length) % WEALTH_THEMES.length;
+        currentThemeIdx = idx;
+        const t = WEALTH_THEMES[idx];
+        const root = document.documentElement;
+        root.style.setProperty("--gold", t.gold);
+        root.style.setProperty("--gold-light", t.goldLight);
+        root.style.setProperty("--gold-dark", t.goldDark);
+        root.style.setProperty("--blue-deep", t.deep);
+        root.style.setProperty("--blue-mid", t.mid);
+        root.style.setProperty("--blue-accent", t.accent);
+        root.style.setProperty("--card-border", `color-mix(in srgb, ${t.gold} 36%, transparent)`);
+        root.style.setProperty("--shadow-gold", `0 0 32px color-mix(in srgb, ${t.gold} 24%, transparent)`);
+
+        if (!isAutoTick) localStorage.setItem("ar_fixed_theme", String(idx));
+
+        const menuThemeBadge = document.getElementById("menuThemeBadge");
+        const autoColorIndicator = document.getElementById("autoColorIndicator");
+        const loginThemeBadge = document.getElementById("loginThemeBadge");
+        if (menuThemeBadge) menuThemeBadge.textContent = autoColorShiftEnabled ? "AUTO 1S" : t.name;
+        if (autoColorIndicator) {
+          autoColorIndicator.textContent = autoColorShiftEnabled
+            ? `AUTO WEALTH SHIFT � ${t.name.toUpperCase()}`
+            : `FIXED THEME � ${t.name.toUpperCase()}`;
+        }
+        if (loginThemeBadge) {
+          loginThemeBadge.innerHTML = `<span class="login-logo-dot"></span><span>${autoColorShiftEnabled ? `AUTO 1S � ${t.name.toUpperCase()}` : `FIXED � ${t.name.toUpperCase()}`}</span>`;
+        }
+        document.querySelectorAll(".color-chip").forEach((el, i) => el.classList.toggle("active", i === idx));
+      }
+
+      function syncAutoColorState() {
+        localStorage.setItem("SP_auto_color", autoColorShiftEnabled ? "true" : "false");
+        if (autoColorTimer) { clearInterval(autoColorTimer); autoColorTimer = null; }
+        const toggleAutoColorBtn = document.getElementById("toggleAutoColorBtn");
+        const autoModeDesc = document.getElementById("autoModeDesc");
+        if (toggleAutoColorBtn) {
+          toggleAutoColorBtn.textContent = autoColorShiftEnabled ? "AUTO: ON" : "AUTO: OFF";
+          toggleAutoColorBtn.classList.toggle("active", autoColorShiftEnabled);
+        }
+        if (autoModeDesc) {
+          autoModeDesc.textContent = autoColorShiftEnabled
+            ? "ON: Har 1 second mein andar aur bahar dono background color change ho raha hai"
+            : "OFF: Aapka chuna hua fixed color lock hai";
+        }
+        if (autoColorShiftEnabled) {
+          autoColorTimer = setInterval(() => applyColorTheme(currentThemeIdx + 1, true), 1000);
+        } else {
+          applyColorTheme(currentThemeIdx, false);
+        }
+      }
+
+      applyColorTheme(currentThemeIdx, false);
+      syncAutoColorState();
+
+      /* ============ ADMIN KEY GENERATOR + PORTABLE EXPIRY KEY SYSTEM ============ */
+      const ADMIN_PASS = "SP47139";
+      const ISSUED_KEYS_STORE = "rdx_issued_keys_v3";
+      const SESSION_KEY_STORE = "rdx_active_session_v3";
+
+      const KEY_PLANS = [
+        { id: "10TRIAL", label: "10 Minutes Trial", minutes: 10, permanent: false },
+        { id: "30MIN", label: "30 Minutes", minutes: 30, permanent: false },
+        { id: "1D", label: "1 Day", days: 1, permanent: false },
+        { id: "7D", label: "7 Days", days: 7, permanent: false },
+        { id: "1M", label: "1 Month", days: 30, permanent: false },
+        { id: "3M", label: "3 Months", days: 90, permanent: false },
+        { id: "6M", label: "6 Months", days: 180, permanent: false },
+        { id: "PERM", label: "Permanent", days: null, permanent: true }
+      ];
+
+      let activeSessionData = null; // { mode: 'ADMIN' | 'USER', key: string, label: string, expiryTs: number | null, permanent: boolean }
+      let expiryWatcherTimer = null;
+
+      function loadIssuedKeysMap() {
+        try {
+          const raw = localStorage.getItem(ISSUED_KEYS_STORE);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveIssuedKeysMap(mapObj) {
+        localStorage.setItem(ISSUED_KEYS_STORE, JSON.stringify(mapObj));
+      }
+
+      function toBase64Url(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+
+      function fromBase64Url(b64) {
+        let norm = b64.replace(/-/g, "+").replace(/_/g, "/");
+        while (norm.length % 4) norm += "=";
+        const bin = atob(norm);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+
+      function computeChecksum(payloadStr) {
+        let h = 2166136261;
+        for (let i = 0; i < payloadStr.length; i++) {
+          h ^= payloadStr.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(36).toUpperCase().padStart(6, "0").slice(0, 6);
+      }
+
+      // Encodes plan + issue timestamp + expiry timestamp inside the key string itself
+      // so ANY user on ANY mobile device can validate & see exact live expiry without invalid errors!
+      function generatePortableKey(planId) {
+        const plan = KEY_PLANS.find(p => p.id === planId) || KEY_PLANS[0];
+        const now = Date.now();
+        const durationMs = plan.minutes ? (plan.minutes * 60 * 1000) : (plan.days * 24 * 60 * 60 * 1000);
+        const expiryTs = plan.permanent ? null : (now + durationMs);
+        const nonce = Math.random().toString(36).substring(2, 6).toUpperCase();
+        const rawPayload = JSON.stringify({
+          p: plan.id,
+          l: plan.label,
+          i: now,
+          e: expiryTs,
+          m: plan.permanent ? 1 : 0,
+          n: nonce
+        });
+        const sig = computeChecksum(rawPayload);
+        const encoded = toBase64Url(rawPayload);
+        return `POS-${plan.id}-${encoded}.${sig}`;
+      }
+
+      function parseAndVerifyKey(rawInput) {
+        const trimmed = (rawInput || "").trim();
+        if (!trimmed) return { ok: false, reason: "Please enter Admin Password or User Key!" };
+
+        if (trimmed.toUpperCase() === ADMIN_PASS) {
+          return {
+            ok: true,
+            mode: "ADMIN",
+            key: ADMIN_PASS,
+            label: "ADMIN MASTER",
+            expiryTs: null,
+            permanent: true
+          };
+        }
+
+        // Check portable signed key format: POS-<PLAN>-<B64>.<SIG>
+        const match = trimmed.match(/^POS-([A-Z0-9]+)-([A-Za-z0-9\-_]+)\.([A-Za-z0-9]{6})$/);
+        if (!match) {
+          return { ok: false, reason: "Invalid Key Format! Check key carefully." };
+        }
+
+        const [, planCode, b64Part, sigPart] = match;
+        try {
+          const decodedJson = fromBase64Url(b64Part);
+          const expectedSig = computeChecksum(decodedJson);
+          if (sigPart.toUpperCase() !== expectedSig) {
+            return { ok: false, reason: "Key Tampered / Invalid Signature!" };
+          }
+          const data = JSON.parse(decodedJson);
+          const isPerm = Number(data.m) === 1 || data.e === null || data.e === undefined;
+          const expTs = isPerm ? null : Number(data.e);
+          const label = data.l || planCode;
+
+          if (!isPerm && (!expTs || Number.isNaN(expTs) || Date.now() >= expTs)) {
+            return {
+              ok: false,
+              expired: true,
+              expiryTs: expTs,
+              reason: `Key Expired! (${label})`
+            };
+          }
+
+          return {
+            ok: true,
+            mode: "USER",
+            key: trimmed,
+            label,
+            planId: data.p || planCode,
+            issuedTs: Number(data.i) || Date.now(),
+            expiryTs: expTs,
+            permanent: isPerm
+          };
+        } catch (err) {
+          return { ok: false, reason: "Corrupted Key! Generate a fresh key from Admin." };
+        }
+      }
+
+      function formatExactDateTime(ts) {
+        if (!ts) return "NEVER (PERMANENT)";
+        const d = new Date(ts);
+        return d.toLocaleString("en-IN", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        });
+      }
+
+      function formatCountdownRemaining(expiryTs, permanent) {
+        if (permanent || !expiryTs) return "LIFETIME � NO EXPIRY";
+        const diff = expiryTs - Date.now();
+        if (diff <= 0) return "00d 00h 00m 00s (EXPIRED)";
+        const totalSec = Math.floor(diff / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+        return `${days}d ${String(hours).padStart(2, "0")}h ${String(mins).padStart(2, "0")}m ${String(secs).padStart(2, "0")}s`;
+      }
+
+      function lockHackImmediately(reasonMsg) {
+        if (expiryWatcherTimer) {
+          clearInterval(expiryWatcherTimer);
+          expiryWatcherTimer = null;
+        }
+        sessionStorage.removeItem(SESSION_KEY_STORE);
+        activeSessionData = null;
+
+        const appWrapEl = document.getElementById("appWrap");
+        const loginScreenEl = document.getElementById("loginScreen");
+        const loginErrEl = document.getElementById("loginError");
+        const keyInputEl = document.getElementById("loginKey");
+
+        if (appWrapEl) {
+          appWrapEl.classList.remove("visible");
+          appWrapEl.style.display = "none";
+        }
+        if (loginScreenEl) {
+          loginScreenEl.style.display = "flex";
+          void loginScreenEl.offsetWidth;
+          loginScreenEl.classList.remove("hide");
+        }
+        if (keyInputEl) keyInputEl.value = "";
+        if (loginErrEl) {
+          loginErrEl.textContent = reasonMsg || "KEY EXPIRED — HACK LOCKED!";
+          loginErrEl.classList.add("show");
+        }
+      }
+
+      function updateLiveKeyExpiryUI() {
+        const banner = document.getElementById("liveKeyStatusBar");
+        if (!banner || !activeSessionData) return;
+
+        const remTextEl = document.getElementById("keyRemainingCountdown");
+        const exactExpEl = document.getElementById("keyExactExpiryTime");
+        const planTagEl = document.getElementById("keyPlanBadge");
+
+        if (activeSessionData.mode === "ADMIN") {
+          if (planTagEl) planTagEl.textContent = "ADMIN MASTER";
+          if (remTextEl) remTextEl.textContent = "UNLIMITED ADMIN ACCESS";
+          if (exactExpEl) exactExpEl.textContent = "Admin Key: RDX � Key Generator Active";
+          return;
+        }
+
+        if (activeSessionData.permanent) {
+          if (planTagEl) planTagEl.textContent = "PERMANENT KEY";
+          if (remTextEl) remTextEl.textContent = "LIFETIME ACTIVE";
+          if (exactExpEl) exactExpEl.textContent = "Expiry: Never (Permanent Key)";
+          return;
+        }
+
+        const now = Date.now();
+        if (now >= activeSessionData.expiryTs) {
+          lockHackImmediately(`Key Expired at ${formatExactDateTime(activeSessionData.expiryTs)} — Hack Band Ho Gaya!`);
+          return;
+        }
+
+        if (planTagEl) planTagEl.textContent = `PLAN: ${activeSessionData.label.toUpperCase()}`;
+        if (remTextEl) remTextEl.textContent = `Left: ${formatCountdownRemaining(activeSessionData.expiryTs, false)}`;
+        if (exactExpEl) exactExpEl.textContent = `Expires On: ${formatExactDateTime(activeSessionData.expiryTs)}`;
+      }
+
+      function startExpiryWatcher() {
+        if (expiryWatcherTimer) clearInterval(expiryWatcherTimer);
+        updateLiveKeyExpiryUI();
+        expiryWatcherTimer = setInterval(updateLiveKeyExpiryUI, 1000);
+      }
+
+      const loginScreen = document.getElementById("loginScreen");
+      const loginBtn = document.getElementById("loginBtn");
+      const loginKeyInput = document.getElementById("loginKey");
+      const loginError = document.getElementById("loginError");
+      const appWrap = document.getElementById("appWrap");
+
+      let terminalBootedOnce = false;
+
+      function unlockTerminal() {
+        const pw = loginKeyInput.value.trim();
+        const check = parseAndVerifyKey(pw);
+        if (!check.ok) {
+          loginError.textContent = check.reason;
+          loginError.classList.add("show");
+          loginKeyInput.value = "";
+          return;
+        }
+
+        loginError.textContent = "";
+        loginError.classList.remove("show");
+        activeSessionData = check;
+        sessionStorage.setItem(SESSION_KEY_STORE, JSON.stringify(check));
+
+        appWrap.style.display = "block";
+        loginScreen.classList.add("hide");
+        setTimeout(() => {
+          loginScreen.style.display = "none";
+          appWrap.classList.add("visible");
+          if (!terminalBootedOnce) {
+            terminalBootedOnce = true;
+            initTerminalEngine();
+          }
+          startExpiryWatcher();
+          const adminCard = document.getElementById("adminKeyGeneratorCard");
+          if (adminCard) {
+            adminCard.style.display = check.mode === "ADMIN" ? "block" : "none";
+          }
+        }, 200);
+      }
+
+      loginBtn.addEventListener("click", unlockTerminal);
+      loginKeyInput.addEventListener("keydown", e => { if (e.key === "Enter") unlockTerminal(); });
+
+      /* ============ MAIN TERMINAL ENGINE ============ */
+      function initTerminalEngine() {
+        let soundEnabled = true;
+        let sharedAudioCtx = null;
+        const soundBtn = document.getElementById("soundToggleBtn");
+        soundBtn.addEventListener("click", () => {
+          soundEnabled = !soundEnabled;
+          soundBtn.textContent = soundEnabled ? "🔊" : "🔇";
+        });
+
+        function playWinPopupSound() {
+          if (!soundEnabled) return;
+          try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+            if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume();
+            const now = sharedAudioCtx.currentTime;
+            [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+              const osc = sharedAudioCtx.createOscillator();
+              const gain = sharedAudioCtx.createGain();
+              osc.type = "triangle";
+              osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+              gain.gain.setValueAtTime(0.14, now + idx * 0.07);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.22);
+              osc.connect(gain);
+              gain.connect(sharedAudioCtx.destination);
+              osc.start(now + idx * 0.07);
+              osc.stop(now + idx * 0.07 + 0.24);
+            });
+          } catch (e) {}
+        }
+
+        function showToast(type, msg, icon = "✨") {
+          const box = document.getElementById("toastContainer");
+          const el = document.createElement("div");
+          el.className = "toast " + type;
+          el.innerHTML = `<span>${icon}</span><span>${msg}</span>`;
+          box.appendChild(el);
+          setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity 0.35s"; setTimeout(() => el.remove(), 350); }, 2600);
+        }
+
+        function triggerFlash(kind) {
+          const ov = document.getElementById("flashOverlay");
+          ov.className = "flash-overlay";
+          void ov.offsetWidth;
+          ov.classList.add(kind === "win" ? "flash-win" : "flash-loss");
+        }
+
+        const colorGrid = document.getElementById("colorGrid");
+        const toggleAutoColorBtn = document.getElementById("toggleAutoColorBtn");
+
+        WEALTH_THEMES.forEach((t, i) => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "color-chip" + (i === currentThemeIdx ? " active" : "");
+          chip.innerHTML = `<span class="swatch-pair"><span class="swatch" style="background:${t.gold}"></span><span class="swatch second" style="background:${t.accent}"></span></span><span class="chip-name">${t.name}</span>`;
+          chip.addEventListener("click", () => {
+            autoColorShiftEnabled = false;
+            applyColorTheme(i, false);
+            syncAutoColorState();
+            showToast("win", `Fixed Color Set: ${t.name}`, "🎨");
+          });
+          colorGrid.appendChild(chip);
+        });
+
+        toggleAutoColorBtn.addEventListener("click", () => {
+          autoColorShiftEnabled = !autoColorShiftEnabled;
+          syncAutoColorState();
+        });
+
+        /* Menu & Drawer Controls */
+        const dotsMenuBtn = document.getElementById("dotsMenuBtn");
+        const dotsPopover = document.getElementById("dotsPopover");
+        const themeDrawer = document.getElementById("themeDrawer");
+        dotsMenuBtn.addEventListener("click", e => { e.stopPropagation(); dotsPopover.classList.toggle("open"); });
+        document.addEventListener("click", e => { if (!dotsPopover.contains(e.target) && e.target !== dotsMenuBtn) dotsPopover.classList.remove("open"); });
+        document.getElementById("openSettingsBtn").addEventListener("click", () => { dotsPopover.classList.remove("open"); themeDrawer.classList.toggle("open"); });
+        document.getElementById("toggleThemeDrawerBtn").addEventListener("click", () => { dotsPopover.classList.remove("open"); themeDrawer.classList.toggle("open"); });
+        document.getElementById("closeThemeDrawerBtn").addEventListener("click", () => themeDrawer.classList.remove("open"));
+        document.getElementById("jumpLevelBtn").addEventListener("click", () => { dotsPopover.classList.remove("open"); document.getElementById("levelSection").scrollIntoView({ behavior: "smooth" }); });
+        document.getElementById("lockAppBtn").addEventListener("click", () => location.reload());
+
+        /* Tabs */
+        document.querySelectorAll(".tab-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+            btn.classList.add("active");
+            document.getElementById(btn.dataset.tab).classList.add("active");
+          });
+        });
+
+        /* ============ LIVE FUND & LEVEL MONITORING SYSTEM (VIP SEQUENCE: 1, 3, 7, 15, 35, 75, 150, 300) ============ */
+        const LEVEL_MULTS = [1, 3, 7, 15, 35, 75, 150, 300];
+        const MAX_LEVEL = LEVEL_MULTS.length;
+        const PAYOUT_RATE = 1.96;
+
+        let baseStake = Number(localStorage.getItem("bp_base_stake") || 10);
+        let initialFund = Number(localStorage.getItem("bp_initial_fund") || 1000);
+        let currentWalletBalance = Number(localStorage.getItem("bp_current_wallet") || initialFund);
+        let currentLevel = 1;
+        let consecutiveLosses = 0;
+        let activeDeductedPeriod = null;
+        let activeDeductedAmount = 0;
+
+        const baseStakeInput = document.getElementById("baseStakeInput");
+        const totalFundInput = document.getElementById("totalFundInput");
+        baseStakeInput.value = baseStake;
+        totalFundInput.value = initialFund;
+
+        function formatINR(num) {
+          const val = Number(num) || 0;
+          return "₹" + val.toLocaleString("en-IN", { minimumFractionDigits: val % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 });
+        }
+
+        function getStakeForLevel(lvl) {
+          const mult = LEVEL_MULTS[lvl - 1] || 1;
+          if (baseStake === 50 && mult === 300) return 16000;
+          return Math.max(1, Math.round(baseStake * mult));
+        }
+
+        function getTotalLadderFundRequired() {
+          let total = 0;
+          for (let l = 1; l <= MAX_LEVEL; l++) total += getStakeForLevel(l);
+          return total;
+        }
+
+        function getNetProfitIfWinAt(lvl) {
+          const st = getStakeForLevel(lvl);
+          return Number((st * (PAYOUT_RATE - 1)).toFixed(2));
+        }
+
+        function pushGeneralLog(activity, detail) {
+          const tbody = document.getElementById("generalHistBody");
+          const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td>${nowStr}</td><td>${activity}</td><td class="tright" style="color:var(--green);font-weight:800;">${detail}</td>`;
+          tbody.prepend(tr);
+          while (tbody.children.length > 20) tbody.lastChild.remove();
+        }
+
+        function pushFreshResult(period, outcome, stake, status) {
+          const tbody = document.getElementById("resultHistBody");
+          const pillCls = status === "JACKPOT" ? "jackpot" : (status === "WIN" ? "win" : "loss");
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td>#${String(period).slice(-4)}</td><td>${outcome}</td><td>${formatINR(stake)}</td><td class="tright"><span class="pill ${pillCls}">${status}</span></td>`;
+          tbody.prepend(tr);
+          while (tbody.children.length > 20) tbody.lastChild.remove();
+        }
+
+        function renderLevelAndWalletUI() {
+          const activeStake = getStakeForLevel(currentLevel);
+          const estProfit = getNetProfitIfWinAt(currentLevel);
+
+          const walletEl = document.getElementById("greenWalletBalance");
+          walletEl.textContent = formatINR(currentWalletBalance);
+          walletEl.style.color = currentWalletBalance >= initialFund ? "#4ADE80" : "#FBBF24";
+
+          const statusBadge = document.getElementById("walletStatusBadge");
+          const pnl = currentWalletBalance - initialFund;
+          const pnlStr = (pnl >= 0 ? "+" : "-") + formatINR(Math.abs(pnl));
+          statusBadge.innerHTML = `Base Fund: ${formatINR(initialFund)}<br>${activeDeductedPeriod ? `Bet Active: -${formatINR(activeDeductedAmount)}` : `Net P&L: ${pnlStr}`}`;
+
+          document.getElementById("currentStakeText").textContent = formatINR(activeStake);
+          document.getElementById("netProfitPreview").textContent = "+" + formatINR(estProfit);
+          document.getElementById("currentLevelBadge").textContent = `LEVEL ${currentLevel}/${MAX_LEVEL}`;
+          document.getElementById("menuLevelBadge").textContent = `L${currentLevel}`;
+
+          const strip = document.getElementById("levelStrip");
+          strip.innerHTML = LEVEL_MULTS.map((m, idx) => {
+            const lvl = idx + 1;
+            const st = getStakeForLevel(lvl);
+            return `<div class="lvl-pill ${lvl === currentLevel ? "active" : ""}">
+              L${lvl}
+              <span>${formatINR(st)}</span>
+              <small>${m}x</small>
+            </div>`;
+          }).join("");
+
+          document.getElementById("recoveryStatusText").textContent =
+            `8-Step Fund: ${formatINR(getTotalLadderFundRequired())} � P&L: ${pnlStr}`;
+        }
+
+        function placeLiveBetForPeriod(periodStr) {
+          if (activeDeductedPeriod === periodStr) return;
+          const stake = getStakeForLevel(currentLevel);
+          activeDeductedPeriod = periodStr;
+          activeDeductedAmount = stake;
+          currentWalletBalance = Number((currentWalletBalance - stake).toFixed(2));
+          localStorage.setItem("bp_current_wallet", String(currentWalletBalance));
+          pushGeneralLog(`Bet (#${String(periodStr).slice(-4)}) -${formatINR(stake)}`, formatINR(currentWalletBalance));
+          function renderIssuedKeysHistory() {
+          const tbody = document.getElementById("issuedKeysTableBody");
+          if (!tbody) return;
+          const mapObj = loadIssuedKeysMap();
+          const entries = Object.values(mapObj).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 15);
+          if (!entries.length) {
+            tbody.innerHTML = `<tr><td colspan="3" class="tcenter" style="color:var(--muted);padding:10px 0;">No keys generated yet</td></tr>`;
+            return;
+          }
+          tbody.innerHTML = entries.map((item, idx) => {
+            const expLabel = item.permanent ? "PERMANENT" : formatExactDateTime(item.expiryTs);
+            return `<tr>
+              <td><b>${item.label}</b></td>
+              <td style="font-size:10.5px;color:var(--muted);">${expLabel}</td>
+              <td class="tright"><button type="button" class="preset-chip reissue-key-btn" data-kidx="${idx}">COPY</button></td>
+            </tr>`;
+          }).join("");
+
+          tbody.querySelectorAll(".reissue-key-btn").forEach(btn => {
+            btn.addEventListener("click", async () => {
+              const target = entries[Number(btn.dataset.kidx)];
+              if (!target) return;
+              try { await navigator.clipboard.writeText(target.key); } catch (e) {}
+              const outBox = document.getElementById("generatedKeyOutputBox");
+              const metaLbl = document.getElementById("genKeyMetaLabel");
+              const strVal = document.getElementById("genKeyStringValue");
+              const expDet = document.getElementById("genKeyExpiryDetail");
+              if (outBox && metaLbl && strVal && expDet) {
+                outBox.style.display = "block";
+                metaLbl.textContent = `${target.label} Key`;
+                strVal.textContent = target.key;
+                expDet.textContent = target.permanent ? "Never expires (Permanent Key)" : `Expires on: ${formatExactDateTime(target.expiryTs)}`;
+              }
+              showToast("win", `${target.label} Key Copied!`, "🔑");
+            });
+          });
+        }
+
+        document.querySelectorAll(".key-gen-btn").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const planId = btn.dataset.plan;
+            const planObj = KEY_PLANS.find(p => p.id === planId) || KEY_PLANS[0];
+            const newKey = generatePortableKey(planId);
+            const verified = parseAndVerifyKey(newKey);
+            const mapObj = loadIssuedKeysMap();
+            mapObj[newKey] = {
+              key: newKey,
+              planId: planObj.id,
+              label: planObj.label,
+              createdAt: Date.now(),
+              expiryTs: verified.expiryTs,
+              permanent: verified.permanent
+            };
+            saveIssuedKeysMap(mapObj);
+            renderIssuedKeysHistory();
+
+            const outBox = document.getElementById("generatedKeyOutputBox");
+            const metaLbl = document.getElementById("genKeyMetaLabel");
+            const strVal = document.getElementById("genKeyStringValue");
+            const expDet = document.getElementById("genKeyExpiryDetail");
+            if (outBox && metaLbl && strVal && expDet) {
+              outBox.style.display = "block";
+              metaLbl.textContent = `Generated ${planObj.label} Key`;
+              strVal.textContent = newKey;
+              expDet.textContent = verified.permanent
+                ? "Type: Permanent (Never Expires)"
+                : `Valid Until: ${formatExactDateTime(verified.expiryTs)}`;
+            }
+
+            try { await navigator.clipboard.writeText(newKey); } catch (e) {}
+            showToast("win", `${planObj.label} Key Generated & Copied!`, "🔑");
+          });
+        });
+
+        const copyGenKeyBtn = document.getElementById("copyGeneratedKeyBtn");
+        if (copyGenKeyBtn) {
+          copyGenKeyBtn.addEventListener("click", async () => {
+            const val = document.getElementById("genKeyStringValue")?.textContent?.trim();
+            if (!val) return;
+            try { await navigator.clipboard.writeText(val); } catch (e) {}
+            showToast("win", "Key Copied to Clipboard!", "📋");
+          });
+        }
+
+        renderIssuedKeysHistory();
+        updateLiveKeyExpiryUI();
+        renderLevelAndWalletUI();
+        }
+
+        function applyLevelOutcome(isWin, fromLiveFeed = false) {
+          const stakeUsed = activeDeductedAmount > 0 ? activeDeductedAmount : getStakeForLevel(currentLevel);
+
+          if (!fromLiveFeed && !activeDeductedPeriod) {
+            currentWalletBalance = Number((currentWalletBalance - stakeUsed).toFixed(2));
+          }
+
+          if (isWin) {
+            const totalReturn = Number((stakeUsed * PAYOUT_RATE).toFixed(2));
+            const netGain = Number((totalReturn - stakeUsed).toFixed(2));
+            currentWalletBalance = Number((currentWalletBalance + totalReturn).toFixed(2));
+            consecutiveLosses = 0;
+            currentLevel = 1;
+            pushGeneralLog(`WIN (+${formatINR(netGain)} Profit)`, formatINR(currentWalletBalance));
+          } else {
+            consecutiveLosses++;
+            currentLevel = currentLevel < MAX_LEVEL ? currentLevel + 1 : 1;
+            pushGeneralLog(`LOSS (-${formatINR(stakeUsed)} Lost)`, formatINR(currentWalletBalance));
+          }
+
+          activeDeductedPeriod = null;
+          activeDeductedAmount = 0;
+          localStorage.setItem("bp_current_wallet", String(currentWalletBalance));
+          renderLevelAndWalletUI();
+        }
+
+        document.querySelectorAll(".preset-chip").forEach(chip => {
+          chip.addEventListener("click", () => {
+            const amt = Number(chip.dataset.amt) || 10;
+            baseStakeInput.value = amt;
+            baseStake = amt;
+            const reqFund = getTotalLadderFundRequired();
+            totalFundInput.value = reqFund;
+          });
+        });
+
+        document.getElementById("applyAmountBtn").addEventListener("click", () => {
+          const newBase = Math.max(1, Number(baseStakeInput.value) || 10);
+          baseStake = newBase;
+          const suggestedFund = getTotalLadderFundRequired();
+          const newFund = Math.max(newBase, Number(totalFundInput.value) || suggestedFund);
+          initialFund = newFund;
+          currentWalletBalance = newFund;
+          currentLevel = 1;
+          consecutiveLosses = 0;
+          activeDeductedPeriod = null;
+          activeDeductedAmount = 0;
+
+          localStorage.setItem("bp_base_stake", String(baseStake));
+          localStorage.setItem("bp_initial_fund", String(initialFund));
+          localStorage.setItem("bp_current_wallet", String(currentWalletBalance));
+
+          pushGeneralLog(`Fund Reset (Base ${formatINR(baseStake)})`, formatINR(currentWalletBalance));
+          renderLevelAndWalletUI();
+          if (currentActivePeriodCache) placeLiveBetForPeriod(currentActivePeriodCache);
+          showToast("win", `Green Fund Set: ${formatINR(initialFund)} | Base: ${formatINR(baseStake)}`, "💰");
+        });
+
+        document.getElementById("simWinBtn").addEventListener("click", () => {
+          playWinPopupSound();
+          triggerFlash("win");
+          applyLevelOutcome(true, false);
+          showToast("win", "Manual WIN Added to Green Wallet!", "✅");
+        });
+
+        document.getElementById("simLossBtn").addEventListener("click", () => {
+          triggerFlash("loss");
+          applyLevelOutcome(false, false);
+          showToast("loss", `Manual LOSS � Moved to Level ${currentLevel}`, "❌");
+        });
+
+        document.getElementById("resetLevelBtn").addEventListener("click", () => {
+          currentWalletBalance = initialFund;
+          currentLevel = 1;
+          consecutiveLosses = 0;
+          activeDeductedPeriod = null;
+          activeDeductedAmount = 0;
+          localStorage.setItem("bp_current_wallet", String(currentWalletBalance));
+          renderLevelAndWalletUI();
+          if (currentActivePeriodCache) placeLiveBetForPeriod(currentActivePeriodCache);
+          showToast("win", "Wallet & Levels Reset to Initial Fund", "🔄");
+        });
+
+        /* ============ 40-PAGE PDF + 25-RULE + 2000-ROUND ENGINE ============ */
+        const PDF_2DIGIT_MAP = {
+          "19": "BIG", "91": "SMALL", "21": "BIG", "12": "SMALL", "23": "BIG", "32": "SMALL", "24": "BIG", "42": "SMALL",
+          "09": "BIG", "90": "SMALL", "13": "BIG", "31": "SMALL", "14": "BIG", "41": "SMALL", "15": "BIG", "51": "SMALL",
+          "16": "BIG", "61": "SMALL", "17": "BIG", "71": "SMALL", "18": "BIG", "81": "SMALL",
+          "50": "BIG", "05": "SMALL", "60": "BIG", "06": "SMALL", "70": "BIG", "07": "SMALL", "80": "BIG", "08": "SMALL",
+          "77": "BIG", "55": "SMALL", "66": "BIG", "22": "SMALL", "33": "BIG", "11": "SMALL", "00": "BIG", "44": "SMALL",
+          "10": "BIG", "01": "SMALL", "20": "BIG", "02": "SMALL", "30": "BIG", "03": "SMALL", "40": "BIG", "04": "SMALL",
+          "58": "BIG", "85": "SMALL", "63": "BIG", "36": "SMALL", "75": "BIG", "57": "SMALL",
+          "92": "BIG", "29": "SMALL", "83": "BIG", "38": "SMALL", "79": "BIG", "97": "SMALL", "62": "BIG", "26": "SMALL",
+          "95": "BIG", "59": "SMALL", "56": "BIG", "65": "SMALL", "43": "BIG", "34": "SMALL", "89": "BIG", "98": "SMALL",
+          "94": "BIG", "49": "SMALL", "69": "BIG", "96": "SMALL", "87": "BIG", "78": "SMALL", "74": "BIG", "47": "SMALL",
+          "73": "BIG", "37": "SMALL", "45": "BIG", "54": "SMALL", "39": "BIG", "93": "SMALL", "86": "BIG", "68": "SMALL",
+          "25": "SMALL", "27": "BIG", "28": "SMALL", "35": "SMALL", "46": "SMALL", "48": "SMALL", "52": "BIG", "53": "SMALL",
+          "64": "SMALL", "67": "SMALL", "72": "SMALL", "76": "SMALL", "82": "BIG", "84": "BIG", "88": "SMALL", "99": "BIG"
+        };
+
+        const PDF_3DIGIT_RULES = {
+          "111": "BIG", "555": "SMALL", "888": "BIG", "000": "BIG",
+          "777": "BIG", "333": "SMALL", "666": "BIG", "999": "BIG"
+        };
+
+        const PDF_DIGIT_POWER = { 0: -0.4, 1: -0.6, 2: -0.2, 3: -0.6, 4: -0.4, 5: +1.3, 6: +0.3, 7: +0.3, 8: +0.5, 9: +0.5 };
+
+        const PATTERN_GUIDE_ITEMS = [
+          { id: "rule_1_alt", title: "Rule 1 � Single Jump (1A-1B)", sub: "B-S-B-S alternating ping-pong sequence", code: "B S B S → OPP" },
+          { id: "rule_2_22", title: "Rule 2 � Double Trend (2A-2B)", sub: "Paired blocks BB-SS-BB-SS", code: "2-2 PAIR" },
+          { id: "rule_3_33", title: "Rule 3 � Triple Trend (3A-3B)", sub: "3-block symmetry BBB-SSS", code: "3-3 BLOCK" },
+          { id: "rule_4_44", title: "Rule 4 � Quadra Trend (4A-4B)", sub: "4-block heavy cycle BBBB-SSSS", code: "4-4 BLOCK" },
+          { id: "rule_5_21", title: "Rule 5 � Two in One (2-1)", sub: "2 same followed by 1 opposite", code: "2-1 RATIO" },
+          { id: "rule_6_long", title: "Rule 6 � Dragon Streak (3x-6x+)", sub: "Follow momentum 3-4, break at 5+", code: "DRAGON" },
+          { id: "rule_7_12", title: "Rule 7 � One in Two (1-2)", sub: "1 single followed by 2 opposite", code: "1-2 RATIO" },
+          { id: "rule_12_stair", title: "Rule 14 � 1-2-3-4 Stair Escalation", sub: "Ascending block size 1 → 2 → 3 → 4", code: "1-2-3-4" },
+          { id: "pdf_2digit_pairs", title: "PDF 40-Page 2-Digit & 3-Digit Pairs", sub: "Exact pair lookup + period last-2 digits", code: "40P PDF" },
+          { id: "stat_2000_rounds", title: "2000-Round Markov & Cold Gap", sub: "Order 2-5 transition + streak break rate", code: "2000R AI" }
+        ];
+
+        function renderPatternGuideList(matchedId) {
+          const el = document.getElementById("patternGuideList");
+          el.innerHTML = PATTERN_GUIDE_ITEMS.map(item => `
+            <div class="pat-item ${item.id === matchedId ? "matched" : ""}">
+              <div>
+                <div class="pat-item-title">${item.title}</div>
+                <div class="pat-item-sub">${item.sub}</div>
+              </div>
+              <span class="pat-item-code">${item.code}</span>
+            </div>
+          `).join("");
+        }
+
+        function evaluateFullPdfKnowledge(chronNums, nextPeriodStr) {
+          const len = chronNums.length;
+          let pdfBig = 0, pdfSmall = 0;
+          const tags = [];
+
+          if (len >= 3) {
+            const key3 = `${chronNums[len - 3]}${chronNums[len - 2]}${chronNums[len - 1]}`;
+            if (PDF_3DIGIT_RULES[key3]) {
+              const p3 = PDF_3DIGIT_RULES[key3];
+              if (p3 === "BIG") pdfBig += 2.2; else pdfSmall += 2.2;
+              tags.push(`3D(${key3})→${p3[0]}`);
+            }
+          }
+
+          if (len >= 2) {
+            const dPrev = chronNums[len - 2], dCurr = chronNums[len - 1];
+            const p2 = PDF_2DIGIT_MAP[`${dPrev}${dCurr}`];
+            if (p2) {
+              if (p2 === "BIG") pdfBig += 2.0; else pdfSmall += 2.0;
+              tags.push(`PDF(${dPrev}-${dCurr})→${p2[0]}`);
+            } else {
+              const sumPick = (dPrev + dCurr) >= 9 ? "BIG" : "SMALL";
+              if (sumPick === "BIG") pdfBig += 1.1; else pdfSmall += 1.1;
+              tags.push(`SUM(${dPrev}+${dCurr})→${sumPick[0]}`);
+            }
+          }
+
+          const pStr = String(nextPeriodStr || "");
+          const pLast2 = pStr.slice(-2);
+          const pLast1 = Number(pStr.slice(-1));
+          if (pLast2.length === 2 && PDF_2DIGIT_MAP[pLast2]) {
+            const pp2 = PDF_2DIGIT_MAP[pLast2];
+            if (pp2 === "BIG") pdfBig += 1.3; else pdfSmall += 1.3;
+            tags.push(`P2(${pLast2})→${pp2[0]}`);
+          } else if (!Number.isNaN(pLast1)) {
+            const bias = PDF_DIGIT_POWER[pLast1] || 0;
+            if (bias >= 0) { pdfBig += (0.8 + bias); tags.push(`P1(${pLast1})→B`); }
+            else { pdfSmall += (0.8 + Math.abs(bias)); tags.push(`P1(${pLast1})→S`); }
+          }
+
+          return { pdfBig, pdfSmall, pdfSummary: tags.slice(0, 3).join(" � ") || "PDF 40P SYNC" };
+        }
+
+        function evaluate2000RoundStats(chron, chronNums) {
+          const len = chron.length;
+          let statBig = 0, statSmall = 0;
+          const statTags = [];
+
+          for (const k of [2, 3, 4, 5]) {
+            if (len > k + 6) {
+              const ctx = chron.slice(-k).map(s => s[0]).join("");
+              let matches = 0, nextB = 0;
+              for (let i = k; i < len - 1; i++) {
+                let ok = true;
+                for (let j = 0; j < k; j++) { if (chron[i - k + j][0] !== ctx[j]) { ok = false; break; } }
+                if (ok) { matches++; if (chron[i] === "BIG") nextB++; }
+              }
+              if (matches >= 3) {
+                const pctB = nextB / matches;
+                if (pctB >= 0.56) { statBig += 0.75; if (k === 3) statTags.push(`3M:${ctx}→B`); }
+                else if (pctB <= 0.44) { statSmall += 0.75; if (k === 3) statTags.push(`3M:${ctx}→S`); }
+              }
+            }
+          }
+
+          if (chronNums.length >= 25) {
+            const lastSeen = Array(10).fill(-1);
+            chronNums.forEach((d, idx) => { if (d >= 0 && d <= 9) lastSeen[d] = idx; });
+            for (let d = 0; d <= 9; d++) {
+              const gap = lastSeen[d] < 0 ? chronNums.length : (chronNums.length - 1 - lastSeen[d]);
+              if (gap >= 14) { if (d >= 5) statBig += 0.35; else statSmall += 0.35; }
+            }
+          }
+
+          return { statBig, statSmall, statSummary: statTags.slice(0, 2).join(" � ") || "2000R MARKOV" };
+        }
+
+        const FEED = "https://draw.ar-lottery01.com/WinGo/WinGo_30S/GetHistoryIssuePage.json?ts=";
+        const PROXIES = [
+          u => u,
+          u => "https://api.allorigins.win/raw?url=" + encodeURIComponent(u),
+          u => "https://corsproxy.io/?" + encodeURIComponent(u)
+        ];
+
+        const bigSmall = n => (Number(n) >= 5 ? "BIG" : "SMALL");
+        const oppSide = s => (s === "BIG" ? "SMALL" : "BIG");
+        const colorClass = c => {
+          if (!c) return "n-green";
+          if (c.includes("red") && c.includes("violet")) return "n-violet-red";
+          if (c.includes("green") && c.includes("violet")) return "n-violet";
+          if (c.includes("red")) return "n-red";
+          return "n-green";
+        };
+
+        async function fetchLiveFeed() {
+          const baseUrl = FEED + Date.now();
+          for (const wrap of PROXIES) {
+            try {
+              const r1 = await fetch(wrap(baseUrl + "&pageNo=1&pageSize=100"), { cache: "no-store" });
+              if (!r1.ok) continue;
+              const j1 = await r1.json();
+              const combined = [...(j1?.data?.list || [])];
+              if (combined.length) return combined;
+            } catch (e) {}
+          }
+          throw new Error("feed failed");
+        }
+
+        function detectTrendAndSignal(history, periodStr, prevOppNum = null, lossCount = 0) {
+          const nums = history.map(h => Number(h.number));
+          const sides = history.map(h => bigSmall(h.number));
+          const chron = sides.slice().reverse();
+          const chronNums = nums.slice().reverse();
+
+          const len = chron.length;
+          const seqStr = chron.slice(-6).map(s => (s === "BIG" ? "B" : "S")).join(" ");
+
+          const runs = [];
+          let idx = 0;
+          while (idx < len) {
+            let j = idx;
+            while (j < len && chron[j] === chron[idx]) j++;
+            runs.push({ side: chron[idx], len: j - idx });
+            idx = j;
+          }
+          const rLen = runs.length;
+          const r1 = runs[rLen - 1] || { side: "BIG", len: 1 };
+          const r2 = runs[rLen - 2] || null;
+          const r3 = runs[rLen - 3] || null;
+          const r4 = runs[rLen - 4] || null;
+
+          const pdfEval = evaluateFullPdfKnowledge(chronNums, periodStr);
+          const statEval = evaluate2000RoundStats(chron, chronNums);
+
+          let matchedId = "pdf_2digit_pairs";
+          let trendTitle = "PDF 40-Chart + 2000R Fusion";
+          let trendRule = "PDF + 2000R SYNC";
+          let patternPick = (pdfEval.pdfBig + statEval.statBig) >= (pdfEval.pdfSmall + statEval.statSmall) ? "BIG" : "SMALL";
+          let baseAcc = 94;
+
+          if (r1.len >= 5) {
+            matchedId = "rule_6_long";
+            trendTitle = `Rule 6 � Long Dragon Break (${r1.len}x ${r1.side[0]})`;
+            trendRule = "DRAGON BREAK OPP";
+            patternPick = oppSide(r1.side);
+            baseAcc = 96;
+          } else if (r1.len >= 3 && (!r2 || r2.len !== r1.len)) {
+            matchedId = "rule_6_long";
+            trendTitle = `Rule 6 � Dragon Streak (${r1.len}x ${r1.side[0]})`;
+            trendRule = "FOLLOW DRAGON";
+            patternPick = r1.side;
+            baseAcc = 95;
+          } else if (r4 && r4.len === 1 && r3 && r3.len === 2 && r2 && r2.len === 3 && r1.len < 4) {
+            matchedId = "rule_12_stair";
+            trendTitle = "Rule 14 � 1-2-3-4 Stair Escalation";
+            trendRule = "COMPLETE 4-BLOCK";
+            patternPick = r1.side;
+          } else if (r2 && r2.len === 4) {
+            matchedId = "rule_4_44";
+            trendTitle = "Rule 4 � Quadra Trend (4-4)";
+            trendRule = r1.len === 4 ? "SWITCH 4-BLOCK" : "CONTINUE 4-BLOCK";
+            patternPick = r1.len === 4 ? oppSide(r1.side) : r1.side;
+          } else if (r2 && r2.len === 3) {
+            matchedId = "rule_3_33";
+            trendTitle = "Rule 3 � Triple Trend (3-3)";
+            trendRule = r1.len === 3 ? "SWITCH 3-BLOCK" : "CONTINUE 3-BLOCK";
+            patternPick = r1.len === 3 ? oppSide(r1.side) : r1.side;
+          } else if (r2 && r2.len === 2 && (r1.len === 2 || r1.len === 1)) {
+            matchedId = "rule_2_22";
+            trendTitle = "Rule 2 � Double Trend (2-2)";
+            trendRule = r1.len === 2 ? "SWITCH PAIR (2-2)" : "COMPLETE PAIR";
+            patternPick = r1.len === 2 ? oppSide(r1.side) : r1.side;
+          } else if (r2 && r2.len === 2 && r1.len === 1) {
+            matchedId = "rule_5_21";
+            trendTitle = "Rule 5 � Two in One (2-1)";
+            trendRule = "SWITCH TO 2-BLOCK";
+            patternPick = oppSide(r1.side);
+          } else if (r2 && r2.len === 1 && r1.len === 2) {
+            matchedId = "rule_7_12";
+            trendTitle = "Rule 7 � One in Two (1-2)";
+            trendRule = "SWITCH TO 1-BLOCK";
+            patternPick = oppSide(r1.side);
+          } else if (r1.len === 1 && r2 && r2.len === 1 && r3 && r3.len === 1 && r4 && r4.len === 1) {
+            matchedId = "rule_1_alt";
+            trendTitle = "Rule 1 � Single Jump (1A-1B)";
+            trendRule = "FOLLOW PING-PONG";
+            patternPick = oppSide(r1.side);
+          }
+
+          let totalBig = (patternPick === "BIG" ? 2.5 : 0) + pdfEval.pdfBig + statEval.statBig;
+          let totalSmall = (patternPick === "SMALL" ? 2.5 : 0) + pdfEval.pdfSmall + statEval.statSmall;
+          let pick = totalBig >= totalSmall ? "BIG" : "SMALL";
+
+          let finalAcc = baseAcc;
+          if (lossCount >= 2) {
+            const w12 = chron.slice(-12);
+            const b12 = w12.filter(x => x === "BIG").length;
+            const meanRevPick = b12 < (w12.length / 2) ? "BIG" : "SMALL";
+            pick = (totalBig + (meanRevPick === "BIG" ? 3.2 : 0)) >= (totalSmall + (meanRevPick === "SMALL" ? 3.2 : 0)) ? "BIG" : "SMALL";
+            trendRule = "2-LOSS PRECISION LOCK";
+            finalAcc = 97;
+          }
+
+          const digitFreq = Array(10).fill(0);
+          nums.forEach(n => { if (n >= 0 && n <= 9) digitFreq[n]++; });
+          const oppPool = pick === "BIG" ? [0, 1, 2, 3, 4] : [5, 6, 7, 8, 9];
+          const periodSeed = Number(String(periodStr).slice(-5)) || 0;
+          const rankedCandidates = oppPool.slice().sort((a, b) => {
+            return (digitFreq[a] * 10 + ((a + periodSeed) % 5)) - (digitFreq[b] * 10 + ((b + periodSeed) % 5));
+          });
+
+          let chosenOpp = rankedCandidates[0];
+          if (prevOppNum !== null && chosenOpp === prevOppNum) chosenOpp = rankedCandidates[1];
+
+          return {
+            pick,
+            oppositeNumber: chosenOpp,
+            accuracy: finalAcc,
+            trendId: matchedId,
+            trendTitle,
+            trendRule,
+            seqStr,
+            comboSummary: `${pdfEval.pdfSummary} � ${statEval.statSummary}`
+          };
+        }
+
+        const predictionsByPeriod = new Map();
+        const processedSettledPeriods = new Set();
+        let isInitialLoad = true;
+        let isTickRunning = false;
+        let lastOppositeNumber = null;
+        let currentActivePeriodCache = null;
+
+        let sessionWins = 0, sessionLosses = 0, sessionJackpots = 0;
+
+        function updateSessionStatsUI() {
+          document.getElementById("wins").textContent = sessionWins;
+          document.getElementById("losses").textContent = sessionLosses;
+          document.getElementById("jackpots").textContent = sessionJackpots;
+        }
+
+        function nextPeriodOf(latestIssue) {
+          try { return (BigInt(latestIssue) + 1n).toString(); } catch { return latestIssue + "+1"; }
+        }
+
+        function updateCurrentSignalUI(list) {
+          const latest = list[0];
+          const nextP = nextPeriodOf(latest.issueNumber);
+          currentActivePeriodCache = nextP;
+          document.getElementById("nextPeriod").textContent = nextP;
+
+          const prevPred = predictionsByPeriod.get(latest.issueNumber);
+          const prevOpp = prevPred ? prevPred.oppNum : lastOppositeNumber;
+
+          let analysis = predictionsByPeriod.get(nextP);
+          if (!analysis) {
+            const raw = detectTrendAndSignal(list, nextP, prevOpp, consecutiveLosses);
+            analysis = {
+              pick: raw.pick, oppNum: raw.oppositeNumber, accuracy: raw.accuracy,
+              trendId: raw.trendId, trendTitle: raw.trendTitle, trendRule: raw.trendRule,
+              seqStr: raw.seqStr, comboSummary: raw.comboSummary
+            };
+            predictionsByPeriod.set(nextP, analysis);
+          }
+
+          lastOppositeNumber = analysis.oppNum;
+
+          const valEl = document.getElementById("predValue");
+          valEl.textContent = analysis.pick;
+          valEl.className = "value cockpit-signal " + (analysis.pick === "BIG" ? "big" : "small");
+
+          document.getElementById("finalPeriodBanner").textContent = `FINAL RESULT � PERIOD #${nextP}`;
+          document.getElementById("periodResultPairBadge").textContent = `PERIOD #${nextP} → ${analysis.pick} | OPP #${analysis.oppNum}`;
+          document.getElementById("oppositeSingleNumber").textContent = String(analysis.oppNum);
+          document.getElementById("predConf").textContent = analysis.accuracy + "%";
+
+          document.getElementById("activeTrendName").textContent = analysis.trendTitle;
+          document.getElementById("activeTrendSeq").textContent = `Last 6: ${analysis.seqStr}`;
+          document.getElementById("activeTrendRule").textContent = analysis.trendRule;
+          document.getElementById("comboWindowMatch").textContent = analysis.comboSummary;
+
+          renderPatternGuideList(analysis.trendId);
+
+          const precisionBanner = document.getElementById("precisionBanner");
+          if (consecutiveLosses >= 2) precisionBanner.classList.add("show");
+          else precisionBanner.classList.remove("show");
+
+          placeLiveBetForPeriod(nextP);
+        }
+
+        function render(list) {
+          let rollingOpp = null;
+          for (let i = list.length - 2; i >= 0; i--) {
+            const p = list[i].issueNumber;
+            if (!predictionsByPeriod.has(p)) {
+              const sub = detectTrendAndSignal(list.slice(i + 1), p, rollingOpp, 0);
+              predictionsByPeriod.set(p, {
+                pick: sub.pick, oppNum: sub.oppositeNumber, accuracy: sub.accuracy,
+                trendId: sub.trendId, trendTitle: sub.trendTitle, trendRule: sub.trendRule,
+                seqStr: sub.seqStr, comboSummary: sub.comboSummary
+              });
+              rollingOpp = sub.oppositeNumber;
+            } else {
+              rollingOpp = predictionsByPeriod.get(p).oppNum;
+            }
+          }
+
+          const settled = list.filter(x => predictionsByPeriod.has(x.issueNumber));
+
+          if (isInitialLoad) {
+            settled.forEach(s => processedSettledPeriods.add(s.issueNumber));
+            isInitialLoad = false;
+          } else {
+            const newlyFinished = settled.filter(s => !processedSettledPeriods.has(s.issueNumber)).reverse();
+            for (const round of newlyFinished) {
+              processedSettledPeriods.add(round.issueNumber);
+
+              const actualNum = Number(round.number);
+              const actualSide = bigSmall(actualNum);
+              const pred = predictionsByPeriod.get(round.issueNumber);
+              if (!pred) continue;
+
+              const activeStake = activeDeductedAmount > 0 ? activeDeductedAmount : getStakeForLevel(currentLevel);
+              const netProfit = Number((activeStake * (PAYOUT_RATE - 1)).toFixed(2));
+              const shortP = round.issueNumber.slice(-4);
+              const isJackpot = (actualNum === pred.oppNum);
+              const isSideWin = (pred.pick === actualSide);
+
+              if (isJackpot || isSideWin) {
+                sessionWins++;
+                if (isJackpot) {
+                  sessionJackpots++;
+                  playWinPopupSound();
+                  showToast("jackpot", `JACKPOT � #${shortP} � +${formatINR(netProfit)}`, "🏆");
+                  triggerFlash("win");
+                  pushFreshResult(round.issueNumber, actualSide, activeStake, "JACKPOT");
+                } else {
+                  playWinPopupSound();
+                  showToast("win", `WIN � #${shortP} � +${formatINR(netProfit)} ADDED`, "✅");
+                  triggerFlash("win");
+                  pushFreshResult(round.issueNumber, actualSide, activeStake, "WIN");
+                }
+                applyLevelOutcome(true, true);
+              } else {
+                sessionLosses++;
+                showToast("loss", `LOSS � #${shortP} � -${formatINR(activeStake)}`, "❌");
+                triggerFlash("loss");
+                pushFreshResult(round.issueNumber, actualSide, activeStake, "LOSS");
+                applyLevelOutcome(false, true);
+              }
+              updateSessionStatsUI();
+            }
+          }
+
+          updateCurrentSignalUI(list);
+
+          const shown = settled.slice(0, 10);
+          document.getElementById("gameHistBody").innerHTML = shown.map((row, idx) => {
+            const pred = predictionsByPeriod.get(row.issueNumber);
+            const lvl = ((idx % MAX_LEVEL) + 1);
+            return `<tr>
+              <td>#${row.issueNumber.slice(-4)}</td>
+              <td><span class="pill ${pred.pick === "BIG" ? "big" : "small"}">${pred.pick}</span></td>
+              <td><b>${pred.oppNum}</b></td>
+              <td class="tcenter"><span class="num-ball ${colorClass(row.color)}">${row.number}</span></td>
+              <td class="tright"><span class="pill win">LVL ${lvl}</span></td>
+            </tr>`;
+          }).join("") || `<tr><td colspan="5" class="tcenter" style="color:var(--muted);padding:12px 0;">Waiting for records…</td></tr>`;
+
+          document.getElementById("ballsRow").innerHTML = list.slice(0, 20).map(r =>
+            `<span class="num-ball ${colorClass(r.color)}">${r.number}</span>`
+          ).join("");
+        }
+
+        async function tick() {
+          if (isTickRunning) return;
+          isTickRunning = true;
+          try {
+            const list = await fetchLiveFeed();
+            render(list);
+          } catch (e) {
+            console.warn("feed error", e);
+          } finally {
+            isTickRunning = false;
+          }
+        }
+
+        function updateCountdown() {
+          const s = 30 - (Math.floor(Date.now() / 1000) % 30);
+          document.getElementById("countdown").textContent = String(s).padStart(2, "0");
+        }
+
+        const copyBtn = document.getElementById("copyOppInlineBtn");
+        copyBtn.addEventListener("click", async () => {
+          const periodNum = document.getElementById("nextPeriod").textContent.trim();
+          const signal = document.getElementById("predValue").textContent.trim();
+          const oppNum = document.getElementById("oppositeSingleNumber").textContent.trim();
+          const stakeAmt = formatINR(getStakeForLevel(currentLevel));
+          const text = `Hack: SP NAYEM
+JOIN: @Nayem4713 https://t.me/SP_Public_C
+Period: #${periodNum}
+Prediction: ${signal} | Opposite Number: ${oppNum}
+Level: Level ${currentLevel} | Amount: ${stakeAmt}`;
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch (e) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          copyBtn.classList.add("copied");
+          copyBtn.textContent = "✅ COPIED";
+          setTimeout(() => { copyBtn.classList.remove("copied"); copyBtn.textContent = "💗 COPY"; }, 1400);
+          showToast("win", "Copied Period + Result + Bet Amount", "💗");
+        });
+
+        renderLevelAndWalletUI();
+        renderPatternGuideList("pdf_2digit_pairs");
+        tick();
+        setInterval(tick, 3000);
+        setInterval(updateCountdown, 250);
+        updateCountdown();
+      }
+    })();
+  </script>
+</body></html>
